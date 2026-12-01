@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PrepPath — subjects.xml
+  Well-formed XML with a single root element <subjects>.
+  This file is fetched by js/subjects.js, parsed with DOMParser
+  and rendered on the Subjects page.
+
+  paperAvailability values:
+    "source-available"  -> a candidate paper scan has been supplied
+    "not-yet-uploaded"  -> no paper scan supplied so far
+
+  Availability reflects the scans supplied so far (7021, 7023,
+  7024, 7025). DLD and Web Technology have no paper scans yet.
+-->
+<subjects>
+  <subject id="DLD">
+    <name>Digital Logic Design</name>
+    <shortName>DLD</shortName>
+    <description>Logic gates, Boolean algebra and digital circuit fundamentals.</description>
+    <paperAvailability>not-yet-uploaded</paperAvailability>
+  </subject>
+  <subject id="CP">
+    <name>Computer Programming</name>
+    <shortName>CP</shortName>
+    <description>Programming concepts and problem solving with C++.</description>
+    <paperAvailability>source-available</paperAvailability>
+  </subject>
+  <subject id="WEB">
+    <name>Web Technology</name>
+    <shortName>Web Tech</shortName>
+    <description>HTML, CSS, JavaScript and XML.</description>
+    <paperAvailability>not-yet-uploaded</paperAvailability>
+  </subject>
+  <subject id="MATH">
+    <name>Mathematics</name>
+    <shortName>MATH</shortName>
+    <description>Calculus, matrices, probability and statistics.</description>
+    <paperAvailability>source-available</paperAvailability>
+  </subject>
+  <subject id="BS">
+    <name>Business Systems</name>
+    <shortName>Business Systems</shortName>
+    <description>Business organisations, marketing and entrepreneurship.</description>
+    <paperAvailability>source-available</paperAvailability>
+  </subject>
+</subjects>
