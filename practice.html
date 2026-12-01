@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepPath — Practice &amp; Mock Test</title>
+  <meta name="description" content="Answer PrepPath practice questions with instant feedback or attempt a short five-question mock test with automatic score calculation.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="practice">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="wordmark">Prep<span class="wordmark-accent">Path</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true" focusable="false">
+          <rect width="18" height="2" rx="1" fill="currentColor"></rect>
+          <rect y="6" width="18" height="2" rx="1" fill="currentColor"></rect>
+          <rect y="12" width="18" height="2" rx="1" fill="currentColor"></rect>
+        </svg>
+        <span>Menu</span>
+      </button>
+      <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
+          <li><a href="subjects.html" class="nav-link" data-page="subjects">Subjects</a></li>
+          <li><a href="pyq.html" class="nav-link" data-page="pyq">PYQ Bank</a></li>
+          <li><a href="practice.html" class="nav-link" data-page="practice">Practice</a></li>
+          <li><a href="results.html" class="nav-link" data-page="results">Results</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="container page-head">
+      <h1>Practice &amp; Mock Test</h1>
+      <p class="subtitle">Two simple modes: untimed practice with instant feedback, and a short five-question mock test with automatic scoring.</p>
+    </section>
+
+    <section class="container section" style="margin-top:1.5rem;">
+      <div class="notice notice-yellow">
+        <strong>About the questions:</strong> every question here is a clearly-labelled practice example written for
+        PrepPath ("demo"). They are learning exercises — not transcribed previous-year questions. Verified PYQ text
+        lives in the PYQ Bank, where it is not auto-graded.
+      </div>
+
+      <!-- Mode tabs -->
+      <div class="tab-buttons" role="group" aria-label="Choose a mode">
+        <button type="button" id="tab-practice" class="tab-button active">Practice mode</button>
+        <button type="button" id="tab-mock" class="tab-button">Mock test</button>
+      </div>
+
+      <!-- ================= PRACTICE MODE ================= -->
+      <section id="practice-section" aria-label="Practice mode">
+        <h2>Practice mode</h2>
+
+        <div class="filters">
+          <div class="field">
+            <label for="practice-subject">Subject</label>
+            <select id="practice-subject"><!-- filled by js/practice.js --></select>
+          </div>
+          <div class="field">
+            <label for="practice-topic">Topic (optional)</label>
+            <select id="practice-topic"><!-- filled by js/practice.js --></select>
+          </div>
+        </div>
+
+        <p id="practice-progress" class="progress-line" aria-live="polite"></p>
+
+        <!-- One question at a time is rendered here -->
+        <div id="practice-area" aria-live="polite"></div>
+
+        <!-- End-of-queue summary -->
+        <div id="practice-end" class="empty-state" hidden>
+          <h3>Question set complete</h3>
+          <p id="practice-end-summary"></p>
+          <button type="button" id="practice-restart" class="btn btn-primary">Restart practice</button>
+          <a href="results.html" class="btn btn-secondary">View results</a>
+        </div>
+      </section>
+
+      <!-- ================= MOCK TEST MODE ================= -->
+      <section id="mock-section" aria-label="Mock test mode" hidden>
+        <h2>Mock test</h2>
+
+        <div class="notice notice-teal">
+          <strong>Test rules:</strong> 5 questions · 1 mark per correct answer · 0 for skipped or incorrect answers ·
+          no negative marking · no timer in this version.
+        </div>
+
+        <div class="filters">
+          <div class="field">
+            <label for="mock-subject">Subject</label>
+            <select id="mock-subject"><!-- filled by js/practice.js --></select>
+          </div>
+          <div class="field actions">
+            <button type="button" id="start-mock" class="btn btn-primary">Start test</button>
+          </div>
+        </div>
+
+        <p id="mock-feedback" class="feedback" aria-live="polite"></p>
+
+        <form id="mock-form">
+          <div id="mock-questions"></div>
+
+          <button type="submit" id="submit-mock" class="btn btn-primary" hidden>Submit test</button>
+
+          <!-- Inline confirmation panel shown before final submission -->
+          <div id="mock-confirm" class="confirm-panel" hidden>
+            <p id="mock-confirm-text"></p>
+            <div class="confirm-actions">
+              <button type="button" id="mock-confirm-yes" class="btn btn-primary">Yes, submit test</button>
+              <button type="button" id="mock-confirm-no" class="btn btn-neutral">No, keep editing</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Result summary is rendered here after submission -->
+        <div id="mock-summary" class="section" style="margin-top:1.5rem;" aria-live="polite" hidden></div>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">PrepPath — your semester exam preparation companion.</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="pyq.html">PYQ Bank</a>
+        <a href="practice.html">Practice</a>
+        <a href="results.html">Results</a>
+      </nav>
+      <p class="footer-note">Student project by Saksham Sahu · B.Tech CSBS · Madhav Institute of Technology &amp; Science, Gwalior. Built with HTML5, CSS and vanilla JavaScript.</p>
+      <p class="footer-note">Practice questions marked "demo" are illustrative examples, not official papers. Your progress is saved only in this browser using localStorage — there is no account and no server.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/pyq-data.js" defer></script>
+  <script src="js/questions.js" defer></script>
+  <script src="js/practice.js" defer></script>
+</body>
+</html>
